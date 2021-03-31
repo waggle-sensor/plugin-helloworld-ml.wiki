@@ -68,3 +68,29 @@ ENTRYPOINT ["python3", "/app/app.py"]
 7) when the docker container runs, starts `/app/app.py`.
 
 ### Step 4: Registering The Plugin to Edge Code Repository
+- We will provide web interface to support registering plugins to Edge Code Repository (planned 03/31/2021) in addition to `.yaml` file.
+- Currently, you need to provide your own `sage.yaml` file that describes instructions and meta information of the plugin to register them; such as
+```
+name: "cloudcover"
+description: "Cloud Coverage Estimator"
+version : "0.1.0"
+namespace: "sage"
+source:
+  architectures :
+    - "linux/amd64"
+  url: "https://github.com/waggle-sensor/plugin-cloudcover.git"
+  build_args:
+    SAGE_STORE_URL: "http://132.249.238.42"
+    SAGE_USER_TOKEN: "your.user.token"
+    BUCKET_ID_MODEL: "your.bucket.id"
+resources:
+  - type: "RGB_image_producer"
+    view: "sky"
+    min_resolution: "600x800"
+inputs:
+  - id: "interval"
+    type: "int"
+  - id: "sampling-interval"
+    type: "int"
+```
+- For more information what need to be determined and how to determine them, please contact Waggle team.
